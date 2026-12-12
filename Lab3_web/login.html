@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Food Construct</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- основные стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- стили страницы входа -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <!-- форма уходит методом post на httpbin, там можно посмотреть отправленные данные -->
+    <form action="https://httpbin.org/post" method="post">
+        <h1>Вход</h1>
+
+        <!-- логин -->
+        <div class="field">
+            <label for="login">Логин</label>
+            <input type="text" id="login" name="login" required>
+        </div>
+
+        <!-- type="password" прячет символы за точками -->
+        <div class="field">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <!-- чекбокс. если галочку не поставить, на сервер он не придёт вообще -->
+        <div class="field choice">
+            <input type="checkbox" id="remember" name="remember" value="yes">
+            <label for="remember">Запомнить меня</label>
+        </div>
+
+        <button type="submit">Войти</button>
+
+        <p class="back"><a href="index.html">← На главную</a></p>
+    </form>
+
+</body>
+</html>

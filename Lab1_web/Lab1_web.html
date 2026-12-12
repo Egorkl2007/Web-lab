@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- чтобы нормально масштабировалось на телефонах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct — Доставка бизнес-ланчей в Москве</title>
+    <!-- шрифт Inter с Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="about.html">О нас</a>
+            <a href="constructor.html">Собрать ланч</a>
+            <a href="orders.html">Заказы</a>
+            <!-- якорь, кидает вниз к футеру -->
+            <a href="#footer-contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- дальше идут 3 однотипные секции с контентом -->
+        <section id="about">
+            <img src="lunch.jpg" alt="Бизнес-ланч: борщ, куриные крылья с картофельным пюре и салат">
+            <h2>О нас</h2>
+            <p>«Food Construct» — сервис доставки бизнес-ланчей в Москве. Вы сами собираете ланч из блюд нашего меню: выбираете суп, горячее, салат и напиток. Мы готовим свежие блюда каждый день и привозим заказ в офис к назначенному времени.</p>
+        </section>
+
+        <section id="advantages">
+            <h2>Наши преимущества</h2>
+            <ul>
+                <li>Конструктор ланча: вы сами выбираете блюда и собираете обед под свой вкус</li>
+                <li>Быстрая доставка по Москве точно к обеденному перерыву — с 12:00 до 15:00</li>
+                <li>Свежие продукты и домашние рецепты, блюда готовятся в день заказа</li>
+                <li>Удобная упаковка, в которой еда долго остаётся горячей</li>
+            </ul>
+        </section>
+
+        <section id="orders">
+            <h2>Топ-5 популярных блюд</h2>
+            <div>
+                <table>
+                    <!-- Шапка таблицы -->
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Название</th>
+                            <th>Кол-во заказов в неделю</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <!-- Тело таблицы -->
+                    <tbody>
+                        <!-- строки с блюдами -->
+                        <tr>
+                            <td>1</td>
+                            <td>Борщ со сметаной</td>
+                            <td>312</td>
+                            <td>190₽</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Куриные крылья с картофельным пюре</td>
+                            <td>247</td>
+                            <td>320₽</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Котлета по-домашнему с гречкой</td>
+                            <td>198</td>
+                            <td>290₽</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Салат из капусты с солёными огурцами</td>
+                            <td>156</td>
+                            <td>120₽</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Морс клюквенный (0,3 л)</td>
+                            <td>124</td>
+                            <td>90₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-contacts">
+        <p>Позвонить нам: <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+    </footer>
+</body>
+</html>

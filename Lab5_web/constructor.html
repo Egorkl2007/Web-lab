@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч — Food Construct</title>
+
+    <!-- тот же шрифт, что и на главной -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- основные стили (те же, что на главной) -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- дополнительные стили только для этой страницы -->
+    <link rel="stylesheet" href="css/constructor.css">
+    <!-- стили для печати -->
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+    <!-- класс wide делает шапку и main шире (стиль в constructor.css) -->
+    <header class="wide">
+        <h1>Food Construct</h1>
+        <!-- на этой странице активная ссылка "Собрать ланч" -->
+        <nav class="menu">
+            <a href="index.html">О нас</a>
+            <a href="constructor.html" class="active">Собрать ланч</a>
+            <a href="feedback.html">Обратная связь</a>
+            <a href="login.html">Войти</a>
+            <a href="#footer-contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="wide">
+
+        <section id="soups">
+            <h2 class="section-title">Выберите суп</h2>
+            <!-- фильтры: data-kind кнопки = kind блюда в массиве -->
+            <div class="filters" data-category="soup">
+                <button class="filter-btn" type="button" data-kind="fish">рыбный</button>
+                <button class="filter-btn" type="button" data-kind="meat">мясной</button>
+                <button class="filter-btn" type="button" data-kind="veg">вегетарианский</button>
+            </div>
+            <!-- сюда js/display.js добавляет карточки -->
+            <div class="dishes"></div>
+        </section>
+
+        <section id="mains">
+            <h2 class="section-title">Выберите главное блюдо</h2>
+            <!-- фильтры: data-kind кнопки = kind блюда в массиве -->
+            <div class="filters" data-category="main">
+                <button class="filter-btn" type="button" data-kind="fish">рыбное</button>
+                <button class="filter-btn" type="button" data-kind="meat">мясное</button>
+                <button class="filter-btn" type="button" data-kind="veg">вегетарианское</button>
+            </div>
+            <!-- сюда js/display.js добавляет карточки -->
+            <div class="dishes"></div>
+        </section>
+
+        <section id="starters">
+            <h2 class="section-title">Выберите салат или стартер</h2>
+            <!-- фильтры: data-kind кнопки = kind блюда в массиве -->
+            <div class="filters" data-category="starter">
+                <button class="filter-btn" type="button" data-kind="fish">рыбный</button>
+                <button class="filter-btn" type="button" data-kind="meat">мясной</button>
+                <button class="filter-btn" type="button" data-kind="veg">вегетарианский</button>
+            </div>
+            <!-- сюда js/display.js добавляет карточки -->
+            <div class="dishes"></div>
+        </section>
+
+        <section id="drinks">
+            <h2 class="section-title">Выберите напиток</h2>
+            <!-- фильтры: data-kind кнопки = kind блюда в массиве -->
+            <div class="filters" data-category="drink">
+                <button class="filter-btn" type="button" data-kind="cold">холодный</button>
+                <button class="filter-btn" type="button" data-kind="hot">горячий</button>
+            </div>
+            <!-- сюда js/display.js добавляет карточки -->
+            <div class="dishes"></div>
+        </section>
+
+        <section id="desserts">
+            <h2 class="section-title">Выберите десерт</h2>
+            <!-- фильтры: data-kind кнопки = kind блюда в массиве -->
+            <div class="filters" data-category="dessert">
+                <button class="filter-btn" type="button" data-kind="small">маленькая порция</button>
+                <button class="filter-btn" type="button" data-kind="medium">средняя порция</button>
+                <button class="filter-btn" type="button" data-kind="large">большая порция</button>
+            </div>
+            <!-- сюда js/display.js добавляет карточки -->
+            <div class="dishes"></div>
+        </section>
+
+        <!-- форма заказа. отправляется методом post на httpbin -->
+        <section class="order" id="order">
+            <h2 class="order-title">Сделать заказ</h2>
+
+            <form class="order-form" action="https://httpbin.org/post" method="post">
+
+                <!-- левая колонка: что заказываем -->
+                <div class="order-col">
+                    <h3>Ваш заказ</h3>
+
+                    <!-- этот блок заполняет js/order.js -->
+                    <p id="nothing-selected">Ничего не выбрано</p>
+
+                    <div class="order-item" id="order-soup" hidden>
+                        <p class="order-category">Суп</p>
+                        <p class="order-dish" id="order-soup-text">Блюдо не выбрано</p>
+                        <!-- скрытое поле: на сервер уходит keyword выбранного блюда -->
+                        <input type="hidden" id="soup-input" name="soup" value="">
+                    </div>
+
+                    <div class="order-item" id="order-main" hidden>
+                        <p class="order-category">Главное блюдо</p>
+                        <p class="order-dish" id="order-main-text">Блюдо не выбрано</p>
+                        <!-- скрытое поле: на сервер уходит keyword выбранного блюда -->
+                        <input type="hidden" id="main-input" name="main_dish" value="">
+                    </div>
+
+                    <div class="order-item" id="order-starter" hidden>
+                        <p class="order-category">Салат/стартер</p>
+                        <p class="order-dish" id="order-starter-text">Блюдо не выбрано</p>
+                        <!-- скрытое поле: на сервер уходит keyword выбранного блюда -->
+                        <input type="hidden" id="starter-input" name="starter" value="">
+                    </div>
+
+                    <div class="order-item" id="order-drink" hidden>
+                        <p class="order-category">Напиток</p>
+                        <p class="order-dish" id="order-drink-text">Напиток не выбран</p>
+                        <!-- скрытое поле: на сервер уходит keyword выбранного блюда -->
+                        <input type="hidden" id="drink-input" name="drink" value="">
+                    </div>
+
+                    <div class="order-item" id="order-dessert" hidden>
+                        <p class="order-category">Десерт</p>
+                        <p class="order-dish" id="order-dessert-text">Блюдо не выбрано</p>
+                        <!-- скрытое поле: на сервер уходит keyword выбранного блюда -->
+                        <input type="hidden" id="dessert-input" name="dessert" value="">
+                    </div>
+
+                    <div class="order-item" id="order-total" hidden>
+                        <p class="order-category">Стоимость заказа</p>
+                        <p class="order-dish order-total-price" id="total-price">0₽</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="comment">Комментарии к заказу</label>
+                        <textarea id="comment" name="comment"></textarea>
+                    </div>
+                </div>
+
+                <!-- правая колонка: данные для доставки -->
+                <div class="order-col">
+                    <h3>Ваши данные</h3>
+
+                    <div class="field">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <!-- checked - галочка стоит сразу -->
+                    <div class="field field-inline">
+                        <input type="checkbox" id="news" name="news" value="yes" checked>
+                        <label for="news">Получать информацию о скидках и акциях</label>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Номер телефона</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="address">Адрес доставки</label>
+                        <input type="text" id="address" name="address" required>
+                        <p class="hint">Доставка осуществляется только по Москве</p>
+                    </div>
+
+                    <!-- радио-кнопки: name одинаковый, выбрать можно только одну -->
+                    <div class="field">
+                        <p>Время доставки:</p>
+                        <div class="field field-inline">
+                            <input type="radio" id="asap" name="delivery" value="asap" checked>
+                            <label for="asap">Как можно скорее</label>
+                        </div>
+                        <div class="field field-inline">
+                            <input type="radio" id="exact" name="delivery" value="exact">
+                            <label for="exact">К указанному времени</label>
+                        </div>
+                    </div>
+
+                    <!-- min и max ограничивают время доставки -->
+                    <div class="field">
+                        <label for="time">Укажите время доставки</label>
+                        <input type="time" id="time" name="time" min="07:00" max="23:00">
+                        <p class="hint">Доступное время доставки с 7:00 до 23:00</p>
+                    </div>
+
+                    <!-- reset очищает форму, submit отправляет -->
+                    <div class="order-buttons">
+                        <button class="order-btn" type="reset">Сбросить</button>
+                        <button class="order-btn" type="submit">Отправить</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer id="footer-contacts">
+        <p>Позвонить нам: <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+    </footer>
+
+
+    <!-- порядок важен: массив, отображение, фильтры, заказ -->
+    <script src="js/dishes.js"></script>
+    <script src="js/display.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/order.js"></script>
+
+</body>
+</html>

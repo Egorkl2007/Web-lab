@@ -1,0 +1,203 @@
+/* стили только для страницы "Собрать ланч" (основные стили лежат в style.css) */
+
+/* на этой странице блоки шире, чтобы 3 карточки нормально помещались */
+.wide {
+    max-width: 1100px;
+}
+
+/* ===== блок с блюдами: сетка (grid) в 3 колонки ===== */
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 колонки по 1fr */
+    gap: 10px;                              /* отступ между карточками */
+    margin: 10px 0 40px 0;
+    padding: 0;
+}
+
+/* ===== карточка блюда: flex в столбик ===== */
+.dish {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 30px 40px;
+    background-color: white;
+    border-radius: 35px;
+    cursor: pointer;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+
+    /* прозрачная рамка, чтобы при наведении карточка не дёргалась
+       (рамка не появляется "из ничего", а только меняет цвет) */
+    border: 2px solid transparent;
+}
+
+/* при наведении появляется рамка tomato */
+.dish:hover {
+    border: 2px solid tomato;
+}
+
+.dish-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 35px;
+    margin-bottom: 0;
+}
+
+.dish-price {
+    font-size: 22px;
+    margin: 15px 0 5px 0;
+}
+
+/* flex-grow: 1 - название забирает всё свободное место,
+   поэтому вес и кнопка всегда внизу на одном уровне, даже если название в две строки */
+.dish-name {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    flex-grow: 1;
+}
+
+.dish-weight {
+    color: #888888;
+    margin: 0;
+}
+
+.add-btn {
+    margin-top: 15px;
+    padding: 10px 30px;
+    background-color: #f1eee9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #000000;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* контекстный селектор: кнопка внутри карточки меняет цвет, когда наведён курсор на карточку */
+.dish:hover .add-btn {
+    background-color: tomato;
+    color: white;
+}
+
+/* ===== форма "Сделать заказ" ===== */
+.order-title {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* флекс в строку: две колонки рядом.
+   flex-wrap - на узких экранах колонки сами переходят друг под друга */
+.order-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px 60px;
+}
+
+.order-col {
+    flex: 1 1 280px;
+    max-width: 380px;
+}
+
+.order-col h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 15px 0;
+}
+
+/* один блок формы = подпись + поле */
+.field {
+    margin: 0 0 12px 0;
+    padding: 0;
+}
+
+.field label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+/* у чекбокса и радио подпись стоит справа от кнопки */
+.field-inline label {
+    display: inline;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="time"],
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.hint {
+    font-size: 13px;
+    font-style: italic;
+    margin: 4px 0 0 0;
+}
+
+.order-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 0 0;
+    padding: 0;
+}
+
+.order-btn {
+    padding: 10px 25px;
+    background-color: #f1eee9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #000000;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.order-btn:hover {
+    background-color: tomato;
+    color: white;
+}
+
+
+/* ===== адаптивность ===== */
+
+/* до 800px - 2 колонки */
+@media (max-width: 800px) {
+    .dishes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* до 600px - 1 колонка */
+@media (max-width: 600px) {
+    .dishes {
+        grid-template-columns: 1fr;
+    }
+
+    /* заголовки разделов по центру */
+    .section-title {
+        text-align: center;
+    }
+
+    .order-col {
+        max-width: none;
+    }
+}
