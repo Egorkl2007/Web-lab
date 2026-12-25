@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport обязателен для адаптивности на телефонах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Construct — бизнес-ланчи с доставкой в офис</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 и иконки Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- небольшие кастомные стили (то, чего нет в Bootstrap) -->
+    <link href="css/landing.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== навигация: navbar сворачивается в "бургер" на телефонах ===== -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#hero">Food Construct</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#features">Преимущества</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#steps">Как это работает</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#feedback">Обратная связь</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">О нас</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-brand" href="constructor.html">Собрать ланч</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ===== 1. HERO: название, описание, картинка ===== -->
+        <section id="hero" class="hero py-5">
+            <div class="container">
+                <!-- сетка: на экранах от lg две колонки по 6, на меньших - друг под другом -->
+                <div class="row align-items-center g-4 g-lg-5 py-lg-4">
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <span class="badge text-bg-light border mb-3">Доставка по Москве · 12:00–15:00</span>
+                        <h1 class="display-4 fw-bold mb-3">Food Construct — ланч, который собираете вы</h1>
+                        <p class="lead text-secondary mb-4">Выбирайте суп, горячее, салат и напиток из меню на каждый день.
+                            Готовим свежие блюда в день заказа и привозим в офис точно к обеденному перерыву.</p>
+                        <div class="d-grid gap-2 d-sm-flex">
+                            <a href="constructor.html" class="btn btn-brand btn-lg px-4">Собрать ланч</a>
+                            <a href="#features" class="btn btn-outline-dark btn-lg px-4">Узнать больше</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-1 order-lg-2">
+                        <img src="img/lunch.jpg" class="img-fluid rounded-4 shadow hero-img w-100"
+                             alt="Бизнес-ланч: борщ, куриные крылья с картофельным пюре и салат">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 2. ПРЕИМУЩЕСТВА: 4 карточки (1 / 2 / 4 в ряд в зависимости от ширины) ===== -->
+        <section id="features" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Почему выбирают нас</h2>
+                    <p class="text-secondary mb-0">Всё, что нужно для вкусного и спокойного обеда в офисе</p>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="feature-icon mx-auto mb-3"><i class="bi bi-sliders"></i></div>
+                                <h3 class="h5">Конструктор ланча</h3>
+                                <p class="text-secondary mb-0">Сами выбираете блюда и собираете обед под свой вкус и аппетит.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="feature-icon mx-auto mb-3"><i class="bi bi-truck"></i></div>
+                                <h3 class="h5">Быстрая доставка</h3>
+                                <p class="text-secondary mb-0">Привозим по Москве точно к обеденному перерыву — с 12:00 до 15:00.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="feature-icon mx-auto mb-3"><i class="bi bi-egg-fried"></i></div>
+                                <h3 class="h5">Свежие продукты</h3>
+                                <p class="text-secondary mb-0">Домашние рецепты, блюда готовятся в день заказа.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center p-3">
+                            <div class="card-body">
+                                <div class="feature-icon mx-auto mb-3"><i class="bi bi-box-seam"></i></div>
+                                <h3 class="h5">Удобная упаковка</h3>
+                                <p class="text-secondary mb-0">Еда долго остаётся горячей и не проливается по дороге.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. КАК ЭТО РАБОТАЕТ: 3 шага ===== -->
+        <section id="steps" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-5">Как это работает</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="step-number mx-auto mb-3">1</div>
+                        <h3 class="h5">Соберите ланч</h3>
+                        <p class="text-secondary">Выберите суп, главное блюдо, салат и напиток — комбо подскажет, чего не хватает.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-number mx-auto mb-3">2</div>
+                        <h3 class="h5">Оформите заказ</h3>
+                        <p class="text-secondary">Укажите адрес и время: как можно скорее или к нужному часу с 7:00 до 23:00.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-number mx-auto mb-3">3</div>
+                        <h3 class="h5">Получите обед</h3>
+                        <p class="text-secondary">Курьер привезёт горячий ланч в офис, а вам останется только пообедать.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. CTA: призыв к действию и ссылка на "Собрать ланч" ===== -->
+        <section id="cta" class="cta py-5 text-white text-center">
+            <div class="container py-3">
+                <h2 class="fw-bold mb-3">Готовы пообедать вкусно?</h2>
+                <p class="lead mb-4">Соберите свой ланч за пару минут — доставим к обеду.</p>
+                <a href="constructor.html" class="btn btn-light btn-lg px-5 fw-medium">Собрать ланч <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== 5. ОБРАТНАЯ СВЯЗЬ И КОНТАКТЫ: форма (7 колонок) + контакты (5 колонок) ===== -->
+        <section id="feedback" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Остались вопросы?</h2>
+                    <p class="text-secondary mb-0">Напишите нам — ответим в ближайшее время</p>
+                </div>
+
+                <div class="row g-4 g-lg-5">
+                    <!-- форма. novalidate + класс needs-validation: проверку делает Bootstrap (js/landing.js) -->
+                    <div class="col-lg-7">
+                        <form class="needs-validation card border-0 shadow-sm p-3 p-md-4" novalidate
+                              action="https://httpbin.org/post" method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Иван" required>
+                                    <div class="invalid-feedback">Введите имя</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                                    <div class="invalid-feedback">Введите корректный email</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="topic" class="form-label">Тема обращения</label>
+                                    <select class="form-select" id="topic" name="topic">
+                                        <option value="question">Вопрос</option>
+                                        <option value="suggestion">Предложение</option>
+                                        <option value="complaint">Жалоба</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Чем мы можем помочь?" required></textarea>
+                                    <div class="invalid-feedback">Напишите сообщение</div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agree" name="agree" value="yes" required>
+                                        <label class="form-check-label" for="agree">Даю согласие на обработку персональных данных</label>
+                                        <div class="invalid-feedback">Необходимо согласие</div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-brand btn-lg w-100">Отправить</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- контакты -->
+                    <div class="col-lg-5" id="contacts">
+                        <h3 class="h4 mb-4">Контакты</h3>
+                        <ul class="list-unstyled contact-list">
+                            <li class="d-flex mb-3">
+                                <i class="bi bi-telephone fs-4 me-3"></i>
+                                <div>
+                                    <div class="fw-medium">Телефон</div>
+                                    <a href="tel:+70000000000" class="link-dark">+7-000-000-00-00</a>
+                                </div>
+                            </li>
+                            <li class="d-flex mb-3">
+                                <i class="bi bi-envelope fs-4 me-3"></i>
+                                <div>
+                                    <div class="fw-medium">Email</div>
+                                    <a href="mailto:info@foodconstruct.example" class="link-dark">info@foodconstruct.example</a>
+                                </div>
+                            </li>
+                            <li class="d-flex mb-3">
+                                <i class="bi bi-geo-alt fs-4 me-3"></i>
+                                <div>
+                                    <div class="fw-medium">Адрес</div>
+                                    <span class="text-secondary">Москва, ул. Большая Семёновская, 38</span>
+                                </div>
+                            </li>
+                            <li class="d-flex">
+                                <i class="bi bi-clock fs-4 me-3"></i>
+                                <div>
+                                    <div class="fw-medium">Время работы</div>
+                                    <span class="text-secondary">Ежедневно, 7:00–23:00</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== футер ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+            <span>© 2025 Food Construct. Доставка бизнес-ланчей в Москве</span>
+            <span>Позвонить нам: <a href="tel:+70000000000" class="link-light">+7-000-000-00-00</a></span>
+        </div>
+    </footer>
+
+    <!-- JS Bootstrap нужен для "бургер"-меню -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

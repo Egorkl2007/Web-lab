@@ -1,0 +1,240 @@
+/* стили страницы "Заказы" и модальных окон */
+
+.inline-link {
+    font-size: inherit;
+    color: tomato;
+}
+
+/* ===== таблица заказов ===== */
+.orders-wrap {
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;     /* на узких экранах таблица прокручивается внутри обёртки */
+}
+
+/* в макете только горизонтальные линии, без вертикальных */
+.orders-table th,
+.orders-table td {
+    border: none;
+    border-bottom: 1px solid #dddddd;
+    padding: 14px 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.orders-table thead th {
+    border-top: 1px solid #dddddd;
+}
+
+.orders-table td.col-composition {
+    text-align: left;
+    min-width: 220px;
+}
+
+.col-actions {
+    white-space: nowrap;
+}
+
+/* кнопки-иконки */
+.icon-btn {
+    padding: 4px 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    color: #000000;
+    transition: color 0.2s ease-in-out;
+}
+
+.icon-btn:hover {
+    color: tomato;
+}
+
+/* ===== модальные окна ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 900;                       /* уведомление (z-index 1000) показывается поверх окна */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+body.modal-open {
+    overflow: hidden;                   /* страница под окном не прокручивается */
+}
+
+.modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 15px 0;
+    padding: 0 0 12px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.modal-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* крестик в правом верхнем углу */
+.modal-close {
+    padding: 0 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 26px;
+    line-height: 1;
+    color: #333333;
+    transition: color 0.2s ease-in-out;
+}
+
+.modal-close:hover {
+    color: tomato;
+}
+
+.modal-body {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+}
+
+.modal-section {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 18px 0 8px 0;
+}
+
+/* строка "название - значение" */
+.info-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+    margin: 0;
+    padding: 3px 0;
+}
+
+.info-row .info-label,
+.info-row .info-value {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.info-total {
+    font-weight: 700;
+    margin: 15px 0 0 0;
+}
+
+/* поля формы редактирования */
+.modal input[type="text"],
+.modal input[type="email"],
+.modal input[type="tel"],
+.modal input[type="time"],
+.modal textarea {
+    width: 100%;
+    padding: 6px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    outline: none;
+    border-color: tomato;
+}
+
+.modal textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.modal-radios {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+.modal-radios label {
+    display: block;
+    cursor: pointer;
+}
+
+.modal-text {
+    margin: 0;
+    font-size: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 20px 0 0 0;
+    padding: 15px 0 0 0;
+    border-top: 1px solid #dddddd;
+}
+
+.modal-btn {
+    padding: 10px 25px;
+    background-color: #f1eee9;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #000000;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.modal-btn:hover {
+    opacity: 0.8;
+}
+
+.modal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* "Сохранить" - зелёная, "Да" (удаление) - красная */
+.modal-btn-save {
+    background-color: #2e9d4a;
+    color: #ffffff;
+}
+
+.modal-btn-danger {
+    background-color: #c8102e;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .modal {
+        padding: 20px;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
