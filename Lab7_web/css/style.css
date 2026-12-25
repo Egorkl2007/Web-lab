@@ -1,0 +1,220 @@
+/* основные стили сайта, подключены на всех страницах */
+
+/* чтобы padding и border не увеличивали размер блока */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+
+    /* body делаем флексом в колонку, чтобы футер был внизу,
+       даже если контента мало. min-height: 100vh - минимум на всю высоту экрана */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* width: 100% нужен, потому что внутри flex-колонки margin: auto
+   иначе сжимает блок по содержимому */
+header {
+    margin: 0 auto;
+    padding: 30px 20px 0 20px;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* flex-grow: 1 растягивает main и прижимает футер к низу экрана */
+main {
+    margin: 0 auto;
+    padding: 0 20px 20px 20px;
+    max-width: 800px;
+    width: 100%;
+    flex-grow: 1;
+}
+
+/* меню сделано флексом: gap - расстояние между пунктами,
+   flex-wrap разрешает перенос пунктов на новую строку */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0 20px 0;
+    padding: 0;
+}
+
+div {
+    margin: 10px 0;
+    padding: 10px;
+}
+
+h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #000000;
+    margin: 0;
+}
+
+h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000;
+    margin: 30px 0 15px 0;
+}
+
+p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+    line-height: 1.5;
+    margin: 0 0 15px 0;
+}
+
+ul {
+    margin: 0 0 20px 0;
+    padding-left: 20px;
+}
+
+li {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* ссылки */
+a {
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    color: #000000;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: tomato;
+}
+
+/* активный пункт меню - ссылка на ту страницу, на которой мы сейчас */
+.active {
+    color: tomato;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+th, td {
+    border: 1px solid #000000;
+    padding: 12px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000000;
+}
+
+th {
+    font-weight: 700;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    margin: 40px 0 0 0;
+    padding: 30px 20px;
+    text-align: left;
+}
+
+footer p {
+    color: white;
+    margin: 0;
+}
+
+footer a {
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+}
+
+footer a:hover {
+    color: tomato;
+}
+
+
+/* ===== адаптивность ===== */
+
+/* до 800px */
+@media (max-width: 800px) {
+    /* space-between - пункты меню равномерно по ширине, без отступов по краям */
+    .menu {
+        justify-content: space-between;
+    }
+
+    /* картинка в блоке "О нас" фиксированной ширины */
+    .about-img {
+        width: 500px;
+        max-width: 100%;
+    }
+}
+
+/* до 600px */
+@media (max-width: 600px) {
+    h1 {
+        text-align: center;
+    }
+
+    /* меню в столбик и по центру (align-items - выравнивание по поперечной оси) */
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* шрифт ссылок больше на 4px (было 20px) */
+    .menu a {
+        font-size: 24px;
+    }
+
+    /* картинка снова на всю ширину */
+    .about-img {
+        width: 100%;
+        height: 250px;
+    }
+
+    /* текст таблицы меньше на 2px (было 15px) */
+    th, td {
+        font-size: 13px;
+    }
+}
+
+/* до 400px - чтобы таблица влезала без горизонтальной прокрутки */
+@media (max-width: 400px) {
+    /* ещё меньше на 2px */
+    th, td {
+        font-size: 11px;
+        padding: 6px;
+    }
+
+    /* убираем лишний отступ вокруг таблицы */
+    div {
+        padding: 0;
+    }
+}
